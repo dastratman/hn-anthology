@@ -1,0 +1,179 @@
+{
+  "scores": [
+    {
+      "story_id": 1001,
+      "timelessness_score": 5,
+      "insight_density_score": 5,
+      "excluded": false,
+      "exclusion_reason": "none",
+      "topic_tag": "databases",
+      "rationale": "Enduring architectural tradeoffs for single-node SQLite in production."
+    },
+    {
+      "story_id": 1003,
+      "timelessness_score": 4,
+      "insight_density_score": 4,
+      "excluded": false,
+      "exclusion_reason": "none",
+      "topic_tag": "architecture",
+      "rationale": "Timeless debate on monoliths vs microservices tradeoffs."
+    },
+    {
+      "story_id": 1004,
+      "timelessness_score": 5,
+      "insight_density_score": 4,
+      "excluded": false,
+      "exclusion_reason": "none",
+      "topic_tag": "systems performance",
+      "rationale": "Foundational hardware and compiler performance principles."
+    },
+    {
+      "story_id": 1005,
+      "timelessness_score": 1,
+      "insight_density_score": 1,
+      "excluded": true,
+      "exclusion_reason": "big_tech_drama",
+      "topic_tag": "corporate news",
+      "rationale": "Ephemeral executive reorganization news."
+    },
+    {
+      "story_id": 2001,
+      "timelessness_score": 5,
+      "insight_density_score": 5,
+      "excluded": false,
+      "exclusion_reason": "none",
+      "topic_tag": "engineering craft",
+      "rationale": "Compounding career habits shared by seasoned engineers."
+    }
+  ],
+  "dedupe_selected": [
+    {"story_id": 1001, "final_rank": 1, "dedupe_group": "sqlite-scaling"},
+    {"story_id": 2001, "final_rank": 2, "dedupe_group": "career-habits"},
+    {"story_id": 1003, "final_rank": 3, "dedupe_group": "microservices"},
+    {"story_id": 1004, "final_rank": 4, "dedupe_group": "mechanical-sympathy"}
+  ],
+  "syntheses": {
+    "1001": {
+      "read_original_verdict": "Summary Sufficient",
+      "read_original_reason": "The core WAL configuration and operational tradeoffs are fully captured here.",
+      "summary_paragraphs": [
+        "Modern NVMe storage and SQLite's Write-Ahead Logging mode let single-node applications handle surprisingly high read throughput without network hops.",
+        "Keeping the database in-process simplifies local development, backups via WAL streaming, and incident response while avoiding distributed failure modes."
+      ],
+      "core_takeaways": [
+        "In-process SQLite eliminates network round-trips and makes read-heavy patterns dramatically faster.",
+        "Configure PRAGMA busy_timeout and PRAGMA synchronous=NORMAL to avoid write-lock storms.",
+        "Measure actual write concurrency before adopting a distributed database cluster."
+      ],
+      "counterargument_steelman": "Commenters emphasized that SQLite still lacks built-in multi-region active-active writes, so systems with heavy distributed write concurrency or strict multi-node isolation still need PostgreSQL or a distributed database.",
+      "standout_quotes": [
+        {
+          "username": "alicedev",
+          "quote": "We ran a single-node SQLite WAL database serving 40k reads/sec for three years. The real superpower is zero network hops and trivial point-in-time backups using Litestream.",
+          "context": "Production war story on high-read SQLite"
+        },
+        {
+          "username": "BobOps",
+          "quote": "Those two pragmas saved us from SQLITE_BUSY storms in production.",
+          "context": "Practical tuning lesson for background workers"
+        }
+      ],
+      "theme_keywords": ["databases", "sqlite", "simplicity"]
+    },
+    "1003": {
+      "read_original_verdict": "Summary Sufficient",
+      "read_original_reason": "The paywalled article's main arguments are thoroughly debated in the HN thread.",
+      "summary_paragraphs": [
+        "Because the linked article is paywalled, this entry synthesizes the Hacker News discussion examining why premature microservice splits slow teams down.",
+        "Commenters highlighted how splitting a modular monolith too early introduces network latency, distributed tracing overhead, and coordinated deployment friction."
+      ],
+      "core_takeaways": [
+        "Microservices solve organizational scaling problems rather than single-team velocity problems.",
+        "Start with a modular monolith until team boundaries genuinely require independent deployment.",
+        "Isolate specific subsystems only when blast-radius or runtime constraints justify the network hop."
+      ],
+      "counterargument_steelman": "Defenders of microservices noted that separate services provide real blast-radius isolation and allow specialized language runtimes for risky workloads like untrusted media parsing.",
+      "standout_quotes": [
+        {
+          "username": "MonoFan",
+          "quote": "Microservices are primarily an organizational scaling pattern, not a technical performance optimization.",
+          "context": "Framing when service boundaries actually pay off"
+        },
+        {
+          "username": "ServicePro",
+          "quote": "Independent blast-radius isolation and separate language runtimes genuinely matter when one subsystem handles untrusted media parsing.",
+          "context": "Steelmanning targeted service extraction"
+        }
+      ],
+      "theme_keywords": ["architecture", "microservices", "distributed systems"]
+    },
+    "1004": {
+      "read_original_verdict": "Must-Read Original",
+      "read_original_reason": "The linked PDF contains detailed memory-layout benchmarks and assembly listings worth studying directly.",
+      "summary_paragraphs": [
+        "Because the original source is a PDF paper, this entry distills the Hacker News discussion on writing cache-friendly, mechanically sympathetic code.",
+        "Engineers focused on data-oriented layout and verifying compiler output rather than relying on fragile auto-vectorization heuristics."
+      ],
+      "core_takeaways": [
+        "L1/L2 cache locality usually outweighs instruction-count micro-optimizations on modern CPUs.",
+        "Verify emitted assembly in CI for hot loops because compiler upgrades can silently break auto-vectorization.",
+        "Design data structures around access patterns before tuning individual loops."
+      ],
+      "counterargument_steelman": "Several commenters cautioned that hand-tuning for a specific microarchitecture can reduce readability and portability unless profiling proves the loop dominates total runtime.",
+      "standout_quotes": [
+        {
+          "username": "CacheLine",
+          "quote": "Data-oriented layout beats micro-optimizing instruction counts almost every time; L1 cache misses dominate modern CPU profiles far more than branch prediction.",
+          "context": "On where real CPU bottlenecks live"
+        },
+        {
+          "username": "CompilerEng",
+          "quote": "Auto-vectorization is fragile across compiler upgrades; if a loop is genuinely hot, verify the emitted assembly in CI rather than assuming LLVM kept SIMD intact.",
+          "context": "Advice on keeping SIMD regressions out of production"
+        }
+      ],
+      "theme_keywords": ["systems performance", "compilers", "hardware"]
+    },
+    "2001": {
+      "read_original_verdict": "Summary Sufficient",
+      "read_original_reason": "The highest-signal career habits from the Ask HN thread are distilled below.",
+      "summary_paragraphs": [
+        "An Ask HN prompt invited decade-veteran engineers to share the quiet, unglamorous habits that compounded most over their careers.",
+        "Respondents converged on disciplined note-taking and reading primary source code rather than relying on secondhand summaries."
+      ],
+      "core_takeaways": [
+        "Maintain a daily plain-text engineering worklog of hypotheses, commands, and links.",
+        "Read the actual source code of key dependencies to diagnose subtle bugs in minutes.",
+        "Small documentation habits compound dramatically across incidents and team transitions."
+      ],
+      "counterargument_steelman": "Some experienced engineers warned that overly elaborate personal knowledge systems can become a procrastination trap unless kept lightweight and plain-text.",
+      "standout_quotes": [
+        {
+          "username": "LogKeeper",
+          "quote": "Keeping a daily plain-text engineering worklog with commands, hypotheses, and links to PRs has saved me hundreds of hours during incidents and performance reviews.",
+          "context": "On the compounding ROI of a simple worklog"
+        },
+        {
+          "username": "ReadTheCode",
+          "quote": "Reading the actual source code of my dependencies instead of guessing from blog posts turned mysterious bugs into five-minute diagnoses.",
+          "context": "Why primary-source reading beats blog folklore"
+        }
+      ],
+      "theme_keywords": ["engineering craft", "career", "debugging"]
+    }
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "title": "Systems & Performance Craft",
+      "subtitle": "Architectural simplicity, cache locality, and knowing when not to distribute.",
+      "story_ids": [1001, 1003, 1004]
+    },
+    {
+      "chapter_number": 2,
+      "title": "Enduring Engineering Habits",
+      "subtitle": "Quiet career practices that compound over a decade of building software.",
+      "story_ids": [2001]
+    }
+  ]
+}

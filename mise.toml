@@ -7,4 +7,4 @@ run = "npx --yes skills@latest experimental_install"
 
 [tasks.check]
 description = "Run full lint, format check, typecheck, and test suite"
-run = "echo 'TODO: wire up project lint, typecheck, and tests in mise.toml'"
+run = "uv run ruff check . && uv run ruff format --check . && uv run mypy src tests && uv run pytest"

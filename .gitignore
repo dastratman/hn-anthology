@@ -38,3 +38,21 @@ goldfish_review_report.md
 .env
 .env.local
 .env.*.local
+
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local SQLite caches & generated EPUBs
+data/
+*.db
+*.db-shm
+*.db-wal
+*.epub

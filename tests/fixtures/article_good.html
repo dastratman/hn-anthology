@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Why SQLite Scales Further Than You Think</title>
+</head>
+<body>
+  <header><nav>Home | Archive | About</nav></header>
+  <main>
+    <article>
+      <h1>Why SQLite Scales Further Than You Think</h1>
+      <p>Most engineering teams reach for a distributed client-server database long before their workload demands one. Modern NVMe drives, generous RAM caches, and SQLite's Write-Ahead Logging (WAL) mode change the performance equation dramatically for read-heavy web applications.</p>
+      <p>In a traditional client-server database architecture, every query pays a network round-trip penalty, connection pooling overhead, and serialization cost. When your database lives in the same process as your application server, an N+1 query pattern that would cripple a networked database completes in under a millisecond because every page read is a local memory or page-cache lookup.</p>
+      <p>Enabling WAL mode allows concurrent readers to proceed without blocking a writer, and setting busy_timeout alongside synchronous=NORMAL eliminates the vast majority of lock contention issues encountered in default configurations. Teams running single-primary services routinely serve tens of thousands of reads per second and hundreds of write transactions per second on modest virtual machines.</p>
+      <p>Operational simplicity is the deeper advantage. Backups become continuous WAL streaming to object storage, local development uses the exact same storage engine as production, and there is no separate database cluster to patch, upgrade, or fail over during an incident. You also eliminate an entire class of partial-failure modes between application servers and database proxies.</p>
+      <p>Of course, SQLite is not a universal solvent. Workloads requiring multi-region active-active writes, heavy concurrent write throughput from dozens of independent worker nodes, or fine-grained row-level access controls still belong on PostgreSQL or a distributed store. The enduring lesson is to measure your real bottleneck before accepting the permanent operational complexity of distributed infrastructure.</p>
+    </article>
+  </main>
+  <footer>Copyright 2026 Systems Blog</footer>
+</body>
+</html>

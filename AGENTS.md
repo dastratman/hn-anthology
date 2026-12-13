@@ -3,10 +3,10 @@
 This repo uses Matt Pocock's engineering skills (`.agents/skills/`), Addy Osmani's guard skills (`.agents/skills/`), Impeccable (`.agents/skills/impeccable/`), and the global EGM and Ponytail plugins.
 
 ## Commands
-- Setup: `mise run setup` (or `npx --yes skills@latest experimental_install` if `mise` is not installed)
-- Full check, run before calling work done: `<TODO: wire up lint, format, typecheck, and tests in mise run check>`
-- One test: `<TODO: single-test command>`
-- Dev server (mock mode, dev auth, seed data): `<TODO: local dev server command>`
+- Setup: `uv sync` (plus `npx --yes skills@latest experimental_install` for agent skills)
+- Full check, run before calling work done: `uv run ruff check . ; uv run ruff format --check . ; uv run mypy src tests ; uv run pytest` (also wired in `mise.toml` as `mise run check`)
+- One test: `uv run pytest tests/test_epub.py -k test_name`
+- CLI pilot run: `uv run hn-anthology --limit 5 --output data/pilot.epub`
 
 ## Workflow rules
 1. Phase gates: user-invoked skills (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/implement-spec`, `/egm:*`) end with a human approval. Stop and wait for sign-off before the next phase. Run skills in the default agent, not a read-only plan mode, because they write files.

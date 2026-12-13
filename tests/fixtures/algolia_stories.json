@@ -1,0 +1,60 @@
+{
+  "nbPages": 1,
+  "hits": [
+    {
+      "objectID": "1001",
+      "title": "Why SQLite Scales Further Than You Think",
+      "url": "https://www.systemsblog.example/sqlite-scales/?utm_source=hn&ref=frontpage#top",
+      "author": "pg_fan",
+      "points": 820,
+      "num_comments": 240,
+      "created_at_i": 1768435200,
+      "created_at": "2026-01-15T00:00:00Z",
+      "_tags": ["story", "author_pg_fan", "story_1001"]
+    },
+    {
+      "objectID": "1002",
+      "title": "Why SQLite Scales Further Than You Think (duplicate URL)",
+      "url": "https://systemsblog.example/sqlite-scales",
+      "author": "reposter",
+      "points": 120,
+      "num_comments": 55,
+      "created_at_i": 1768521600,
+      "created_at": "2026-01-16T00:00:00Z",
+      "_tags": ["story", "author_reposter", "story_1002"]
+    },
+    {
+      "objectID": "1003",
+      "title": "The Hidden Cost of Distributed Microservices",
+      "url": "https://paywalled.example/microservices-cost",
+      "author": "arch_vet",
+      "points": 610,
+      "num_comments": 310,
+      "created_at_i": 1769040000,
+      "created_at": "2026-01-22T00:00:00Z",
+      "_tags": ["story", "author_arch_vet", "story_1003"]
+    },
+    {
+      "objectID": "1004",
+      "title": "Writing Mechanical Sympathy Code in Modern Compilers",
+      "url": "https://arxiv.org/pdf/2601.12345.pdf",
+      "author": "lowlevel",
+      "points": 540,
+      "num_comments": 145,
+      "created_at_i": 1769472000,
+      "created_at": "2026-01-27T00:00:00Z",
+      "_tags": ["story", "author_lowlevel", "story_1004"]
+    },
+    {
+      "objectID": "1005",
+      "title": "BigTech CEO Announces Routine Quarterly Reorganization",
+      "url": "https://news.example/ceo-reorg",
+      "author": "newsbot",
+      "points": 490,
+      "num_comments": 410,
+      "created_at_i": 1769644800,
+      "created_at": "2026-01-29T00:00:00Z",
+      "_tags": ["story", "author_newsbot", "story_1005"]
+    }
+  ]
+}

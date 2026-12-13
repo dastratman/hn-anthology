@@ -1,0 +1,17 @@
+{
+  "nbPages": 1,
+  "hits": [
+    {
+      "objectID": "2001",
+      "title": "Ask HN: What engineering habit paid off most over a 10-year career?",
+      "url": null,
+      "author": "curious_dev",
+      "points": 730,
+      "num_comments": 390,
+      "created_at_i": 1769212800,
+      "created_at": "2026-01-24T00:00:00Z",
+      "story_text": "I have been writing production software for a decade and want to hear the quiet habits that compounded most for senior engineers.",
+      "_tags": ["story", "ask_hn", "author_curious_dev", "story_2001"]
+    }
+  ]
+}

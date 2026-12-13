@@ -1,0 +1,55 @@
+[project]
+name = "hn-anthology"
+version = "0.1.0"
+description = "Resumable CLI pipeline compiling timeless Hacker News discussions into a Kindle-ready EPUB anthology."
+requires-python = ">=3.12"
+dependencies = [
+    "ebooklib>=0.18",
+    "google-genai>=1.10.0",
+    "httpx>=0.28.0",
+    "lxml>=5.3.0",
+    "pillow>=13.0.0",
+    "pydantic>=2.10.0",
+    "pypdf>=7.3.1",
+    "python-dotenv>=1.0.1",
+    "trafilatura>=2.0.0",
+]
+
+[project.scripts]
+hn-anthology = "hn_anthology.cli:main"
+
+[dependency-groups]
+dev = [
+    "lxml-stubs>=0.5.1",
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hn_anthology"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["ebooklib.*", "trafilatura.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

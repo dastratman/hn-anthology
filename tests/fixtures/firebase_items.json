@@ -1,0 +1,139 @@
+{
+  "1001": {
+    "id": 1001,
+    "type": "story",
+    "by": "pg_fan",
+    "title": "Why SQLite Scales Further Than You Think",
+    "kids": [1101, 1102, 1103, 1104, 1105]
+  },
+  "1101": {
+    "id": 1101,
+    "type": "comment",
+    "by": "AliceDev",
+    "time": 1768436000,
+    "text": "We ran a single-node SQLite WAL database serving 40k reads/sec for three years.<p>The real superpower is zero network hops and trivial point-in-time backups using Litestream. See <a href=\"https://litestream.io/guides/production/overview\">https://litestream.io/guides/pro...</a> for the exact setup.",
+    "kids": [1201, 1202]
+  },
+  "1102": {
+    "id": 1102,
+    "type": "comment",
+    "by": "dead_user",
+    "time": 1768436100,
+    "dead": true,
+    "text": "This comment was flagged and should be dropped completely from the tree."
+  },
+  "1103": {
+    "id": 1103,
+    "type": "comment",
+    "by": "shorty",
+    "time": 1768436200,
+    "text": "Agreed, nice post!"
+  },
+  "1104": {
+    "id": 1104,
+    "type": "comment",
+    "by": "BobOps",
+    "time": 1768436300,
+    "text": "Be careful about write contention once you have multiple background workers.<p><pre><code>PRAGMA busy_timeout = 5000;\nPRAGMA synchronous = NORMAL;</code></pre><p>Those two pragmas saved us from <i>SQLITE_BUSY</i> storms in production.",
+    "kids": []
+  },
+  "1105": {
+    "id": 1105,
+    "type": "comment",
+    "by": "flagged_user",
+    "time": 1768436400,
+    "text": "[flagged] This comment contains the literal flagged marker and must be pruned."
+  },
+  "1201": {
+    "id": 1201,
+    "type": "comment",
+    "by": "CarolDB",
+    "time": 1768437000,
+    "text": "Worth noting that SQLite still lacks built-in multi-region active-active writes, so you must design your write path around a single primary.",
+    "kids": [1301]
+  },
+  "1202": {
+    "id": 1202,
+    "type": "comment",
+    "deleted": true
+  },
+  "1301": {
+    "id": 1301,
+    "type": "comment",
+    "by": "DaveSys",
+    "time": 1768438000,
+    "text": "Exactly right — most teams overestimate their write concurrency by two orders of magnitude and pay a massive operational tax too early.",
+    "kids": [1401]
+  },
+  "1401": {
+    "id": 1401,
+    "type": "comment",
+    "by": "TooDeep",
+    "time": 1768439000,
+    "text": "This is depth 4 and must never be included in the pruned comment tree because max depth is 3."
+  },
+  "1003": {
+    "id": 1003,
+    "type": "story",
+    "by": "arch_vet",
+    "title": "The Hidden Cost of Distributed Microservices",
+    "kids": [1303, 1304]
+  },
+  "1303": {
+    "id": 1303,
+    "type": "comment",
+    "by": "MonoFan",
+    "time": 1769041000,
+    "text": "Microservices are primarily an organizational scaling pattern, not a technical performance optimization. Splitting a modular monolith before you have 50 engineers creates network latency and deployment pain."
+  },
+  "1304": {
+    "id": 1304,
+    "type": "comment",
+    "by": "ServicePro",
+    "time": 1769042000,
+    "text": "To steelman microservices: independent blast-radius isolation and separate language runtimes genuinely matter when one subsystem handles untrusted media parsing."
+  },
+  "1004": {
+    "id": 1004,
+    "type": "story",
+    "by": "lowlevel",
+    "title": "Writing Mechanical Sympathy Code in Modern Compilers",
+    "kids": [1404, 1405]
+  },
+  "1404": {
+    "id": 1404,
+    "type": "comment",
+    "by": "CacheLine",
+    "time": 1769473000,
+    "text": "Data-oriented layout beats micro-optimizing instruction counts almost every time; L1 cache misses dominate modern CPU profiles far more than branch prediction."
+  },
+  "1405": {
+    "id": 1405,
+    "type": "comment",
+    "by": "CompilerEng",
+    "time": 1769474000,
+    "text": "Auto-vectorization is fragile across compiler upgrades; if a loop is genuinely hot, verify the emitted assembly in CI rather than assuming LLVM kept SIMD intact."
+  },
+  "2001": {
+    "id": 2001,
+    "type": "story",
+    "by": "curious_dev",
+    "title": "Ask HN: What engineering habit paid off most over a 10-year career?",
+    "text": "I have been writing production software for a decade.<p>What quiet engineering habits compounded the most for you over 10+ years?",
+    "kids": [2101, 2102]
+  },
+  "2101": {
+    "id": 2101,
+    "type": "comment",
+    "by": "LogKeeper",
+    "time": 1769214000,
+    "text": "Keeping a daily plain-text engineering worklog with commands, hypotheses, and links to PRs has saved me hundreds of hours during incidents and performance reviews."
+  },
+  "2102": {
+    "id": 2102,
+    "type": "comment",
+    "by": "ReadTheCode",
+    "time": 1769215000,
+    "text": "Reading the actual source code of my dependencies instead of guessing from blog posts turned mysterious bugs into five-minute diagnoses."
+  }
+}
