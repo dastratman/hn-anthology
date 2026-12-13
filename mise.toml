@@ -1,0 +1,10 @@
+[tools]
+# Pin runtime versions here once the project stack is chosen (e.g. node = "22")
+
+[tasks.setup]
+description = "Install pinned agent skills and project dependencies"
+run = "npx --yes skills@latest experimental_install"
+
+[tasks.check]
+description = "Run full lint, format check, typecheck, and test suite"
+run = "echo 'TODO: wire up project lint, typecheck, and tests in mise.toml'"

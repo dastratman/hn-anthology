@@ -1,0 +1,2 @@
+# Skip third-party agent skill scripts in Snyk SAST scans
+.agents/

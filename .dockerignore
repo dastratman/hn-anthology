@@ -1,0 +1,4 @@
+# Skip third-party agent skill scripts in Docker builds
+.agents/
+.git/
+.scratch/
